@@ -61,6 +61,21 @@ const intro=el('div');planSection.prepend(intro);
 const introText=el('p',intro);
 const createPlan=el('button',intro);createPlan.type='button';
 createPlan.onclick=()=>{const guideNav=$('navV24')?.querySelectorAll('button')[7];if(guideNav)guideNav.click();startGuide(0)};
+const sampleData={
+sv:['Färdig exempelplan','Min handlingsplan – jobbsökning','Mål: hitta ett arbete inom 90 dagar.','Uppdatera mitt CV.','Förbered ett personligt brev.','Sök lämpliga jobb enligt min individuella planering.','Kontakta arbetsgivare varje vecka.','Öva inför anställningsintervjuer.','Registrera sökta jobb.','Följ upp planen varje vecka.'],
+en:['Ready-made example plan','My job search action plan','Goal: find work within 90 days.','Update my CV.','Prepare a cover letter.','Apply for suitable jobs according to my individual plan.','Contact employers weekly.','Practise interviews.','Record applications.','Review progress weekly.'],
+fa:['برنامه نمونه آماده','برنامه کاریابی من','هدف: یافتن کار در ۹۰ روز.','رزومه را به‌روز کنم.','نامه درخواست آماده کنم.','طبق برنامه فردی درخواست کار بدهم.','هر هفته با کارفرمایان تماس بگیرم.','برای مصاحبه تمرین کنم.','درخواست‌ها را ثبت کنم.','هر هفته پیشرفت را بررسی کنم.'],
+ar:['خطة نموذجية جاهزة','خطة البحث عن عمل','الهدف: إيجاد عمل خلال 90 يوماً.','تحديث السيرة الذاتية.','إعداد خطاب تقديم.','التقدم لوظائف مناسبة وفق خطتي الفردية.','التواصل مع أصحاب العمل أسبوعياً.','التدرب على المقابلات.','تسجيل الطلبات.','مراجعة التقدم أسبوعياً.'],
+so:['Qorshe tusaale diyaar ah','Qorshaha shaqo raadintayda','Yool: shaqo hel 90 maalmood gudahood.','Cusboonaysii CV-ga.','Diyaari warqad codsi.','Codso shaqooyin ku habboon qorshahaaga.','La xiriir loo shaqeeyayaasha toddobaad kasta.','Ku tababar wareysiyada.','Diiwaangeli codsiyada.','Dib u eeg horumarka toddobaad kasta.'],
+tr:['Hazır örnek plan','İş arama eylem planım','Hedef: 90 gün içinde iş bulmak.','CV güncelle.','Ön yazı hazırla.','Bireysel planına uygun işlere başvur.','Her hafta işverenlerle iletişim kur.','Mülakatlara hazırlan.','Başvuruları kaydet.','Her hafta ilerlemeyi değerlendir.']
+};
+const sampleWords=()=>sampleData[language.value]||sampleData.sv;
+const example=el('button',intro);example.type='button';example.className='secondary';
+const preview=el('section',intro);preview.hidden=true;
+const sampleStatus=el('p',intro);sampleStatus.setAttribute('role','status');
+function renderSample(){preview.replaceChildren();const t=sampleWords();el('h3',preview,t[1]);el('p',preview,t[2]);const ul=el('ol',preview);t.slice(3).forEach(x=>el('li',ul,x));const b=el('button',preview,w(7));b.type='button';b.onclick=async()=>{if(!client||!user||recovery){viewCloud.click();return}const owner=user.id;b.disabled=true;sampleStatus.textContent=pword(4);try{const {error}=await client.from('action_plans').insert({user_id:owner,title:t[1],category:'0',language:language.value,content:{text:t[2],steps:t.slice(3),completedSteps:[]}});if(error)throw error;if(user?.id===owner){sampleStatus.textContent=w(14);viewCloud.click()}}catch{if(user?.id===owner)sampleStatus.textContent=w(13)}finally{b.disabled=false}}}
+example.onclick=()=>{preview.hidden=!preview.hidden;if(!preview.hidden)renderSample()};
+language.addEventListener('change',()=>{example.textContent=sampleWords()[0];if(!preview.hidden)renderSample()});example.textContent=sampleWords()[0];
 const viewCloud=el('button',intro);viewCloud.type='button';viewCloud.className='secondary';
 viewCloud.onclick=()=>{panel.hidden=false;state();if(user&&!recovery)refresh();else say(18);panel.scrollIntoView({block:'start'});heading.focus()};
 function planMenu(){const label=$('navV24')?.querySelectorAll('button')[6]?.children[1];if(label)label.textContent=pword(0);introText.textContent=pword(7);createPlan.textContent=pword(1);viewCloud.textContent=pword(2)}
