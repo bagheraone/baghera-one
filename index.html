@@ -112,6 +112,35 @@ footer{padding:34px 20px;background:#211936;color:#d9d1e9}footer small{color:#b9
 #result .note{margin-top:18px}
 @media(max-width:700px){header{padding:13px 18px}.logo{font-size:21px}.hero{text-align:left;padding:48px 22px}.hero h1{font-size:36px;letter-spacing:-1px}.hero p{font-size:17px}main{padding:20px 14px 42px}.panel,.card{padding:20px;border-radius:17px}#guideShortcuts{padding:20px}.guide-shortcuts button{width:100%;text-align:left}.actions>*{width:100%;text-align:center}.language-control{width:auto;justify-content:flex-start}.language-control select{max-width:190px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.link-button{transition:none}}
+
+/* Softer low-glare theme */
+:root{color-scheme:dark;--bo-ink:#eeeaf4;--bo-muted:#b8b2c4;--bo-purple:#a58be8;--bo-purple-dark:#c1aff5;--bo-lilac:#403751;--bo-border:#494451;--bo-bg:#24232b;--bo-card:#302e38;--bo-shadow:0 12px 34px rgba(0,0,0,.20);background:var(--bo-bg);color:var(--bo-ink)}
+body{background:var(--bo-bg);color:var(--bo-ink)}
+header{background:rgba(42,40,49,.96);color:var(--bo-ink);border-bottom-color:#45414d;box-shadow:0 3px 18px rgba(0,0,0,.16)}
+.logo{color:var(--bo-ink)}
+.language-control label{color:var(--bo-muted)}
+.language-control select,select,textarea,input[type=month],input[type=text],input[type=number],input[type=date],#jobTracker input{background:#393641;color:var(--bo-ink);border-color:#5a5563;color-scheme:dark}
+.hero{background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.06),transparent 25%),linear-gradient(125deg,#29233a 0%,#40345b 58%,#51436c 100%);color:#f3effa}
+.hero p{color:#d8d0e7}
+.panel,.card{background:var(--bo-card);border-color:var(--bo-border);box-shadow:var(--bo-shadow)}
+#guideShortcuts h2,.focus-home h2,.more-guides h2,.card h3,.card h2,#dailyV21 h3{color:var(--bo-ink)}
+.card p{color:var(--bo-muted)}
+button.secondary,.link-button:not(.primary-link){background:#403b49;color:#e3d9fb;border-color:#5a5267}
+button.secondary:hover,.link-button:not(.primary-link):hover{background:#4b4358}
+a{color:#c6b5ff}
+select,textarea,input[type=month],#jobTracker input{background:#393641;color:var(--bo-ink);border-color:#5a5563}
+.note,.month-summary,#jobTracker .jt-summary,#dailyV21{background:#393344;border-color:#51465f;color:#e4dcef}
+.simple-disclosure>summary,.more-guides>summary{background:#393541;color:var(--bo-ink)}
+#dailyV21 article,#jtList li,#importantDates article{background:#302e38;border-color:var(--bo-border);color:var(--bo-ink)}
+#jtList li{background:#302e38}
+#jtMeter,progress{accent-color:#b39beF}
+progress::-webkit-progress-bar{background:#4b4653}
+.checkline{border-color:var(--bo-border)}
+footer{background:#1d1b23;color:#d9d3e2}
+footer small{color:#b8b0c5}
+#videoCenter [style*="background:#e8f0ea"],#importantDates .date-badge{background:#403b49!important;color:#e5dcf5!important;border-color:#62596f!important}
+input::placeholder,textarea::placeholder{color:#aaa3b5}
+@media(max-width:700px){header{background:rgba(42,40,49,.98)}}
 </style></head><body><header><div class="logo">Baghera One</div><div class="language-control"><label id="languageLabel" for="language">Språk</label><select id="language"><option value="sv" lang="sv">Svenska</option><option value="en" lang="en">English</option><option value="fa" lang="fa">فارسی</option><option value="ar" lang="ar">العربية</option><option value="so" lang="so">Soomaali</option><option lang="tr" value="tr">Türkçe</option></select></div></header><section class="hero"><h1>Din ansökan, steg för steg.</h1><p>Få hjälp att förbereda ansökan till Försäkringskassan och komma ihåg nästa månad.</p></section><main><section id="guideShortcuts" class="panel" aria-labelledby="guideShortcutsTitle">
 <h2 id="guideShortcutsTitle">Vad behöver du hjälp med?</h2>
 <div class="guide-shortcuts">
