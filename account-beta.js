@@ -91,7 +91,7 @@ tr:['Kişisel hedef','Faaliyet','Son tarih','Faaliyet ekle','Değişiklikleri ka
 };
 const ew=i=>(editWords[language.value]||editWords.sv)[i];
 const custom=el('button',intro);custom.type='button';custom.textContent=ew(8);const customBox=el('div',intro);customBox.hidden=true;
-custom.onclick=()=>{customBox.hidden=!customBox.hidden;if(!customBox.hidden){customBox.replaceChildren();planEditor(customBox,null,user?.id)}};
+custom.onclick=()=>{customBox.hidden=!customBox.hidden;if(!customBox.hidden){customBox.replaceChildren();const generated=typeof lastPlan==='string'&&lastPlan&&Array.isArray(lastPlanSteps)&&lastPlanSteps.length;const draft=generated?{title:$('summary').textContent||pword(1),content:{text:lastPlan,goal:$('summary').textContent||'',steps:[...lastPlanSteps],deadlines:lastPlanSteps.map(()=>''),completedSteps:[],followup:''}}:null;planEditor(customBox,draft,user?.id)}};
 language.addEventListener('change',()=>{custom.textContent=ew(8);customBox.hidden=true;customBox.replaceChildren()});
 function planEditor(box,plan,owner){
  const original=plan?.content||{}, steps=Array.isArray(original.steps)?original.steps:[], done=new Set(Array.isArray(original.completedSteps)?original.completedSteps:[]);
