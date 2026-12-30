@@ -133,6 +133,18 @@ const wTitleLabel=el('label',wf),wTitle=el('input',wTitleLabel);wTitle.type='tex
 const wDateLabel=el('label',wf),wDate=el('input',wDateLabel);wDate.type='date';
 for(const control of [wType,wGoal,wTitle,wDate])control.style.cssText='display:block;width:100%;max-width:560px;margin:7px 0 14px;padding:10px;font:inherit';
 const wSubmit=el('button',wf);wSubmit.type='submit';const wStatus=el('p',wizard);wStatus.setAttribute('role','status');
+const readiness=el('fieldset',wf);readiness.style.cssText='border:1px solid #c5d2c8;border-radius:10px;padding:12px;margin:8px 0 16px;max-width:560px';
+const readinessLegend=el('legend',readiness);
+const readinessChoices={
+sv:{legend:'Vad har du redan gjort? (valfritt)',job:[[0,'Mitt CV är klart'],[1,'Mitt personliga brev är klart'],[3,'Jag har redan sökt jobb']],activity:[[1,'Jag har samlat mina aktiviteter'],[3,'Jag har redan skickat rapporten']],support:[[0,'Jag har kontrollerat mitt beslut'],[1,'Jag har samlat närvaro/frånvaro'],[3,'Jag har redan skickat ansökan']],fk:[[1,'Jag har samlat dokumenten'],[3,'Jag har redan kontaktat Försäkringskassan']],other:[]},
+en:{legend:'What have you already done? (optional)',job:[[0,'My CV is ready'],[1,'My cover letter is ready'],[3,'I have already applied for jobs']],activity:[[1,'I have collected my activity details'],[3,'I have already submitted the report']],support:[[0,'I have checked my decision'],[1,'I have collected attendance information'],[3,'I have submitted the application']],fk:[[1,'I have gathered the documents'],[3,'I have contacted Försäkringskassan']],other:[]},
+fa:{legend:'چه کارهایی را انجام داده‌اید؟ (اختیاری)',job:[[0,'رزومه‌ام آماده است'],[1,'نامه درخواست کارم آماده است'],[3,'قبلاً برای کار درخواست داده‌ام']],activity:[[1,'اطلاعات فعالیت‌ها را جمع کرده‌ام'],[3,'گزارش را ارسال کرده‌ام']],support:[[0,'تصمیم را بررسی کرده‌ام'],[1,'اطلاعات حضور و غیاب را جمع کرده‌ام'],[3,'درخواست را ارسال کرده‌ام']],fk:[[1,'مدارک را جمع کرده‌ام'],[3,'با Försäkringskassan تماس گرفته‌ام']],other:[]},
+ar:{legend:'ما الذي أنجزته بالفعل؟ (اختياري)',job:[[0,'سيرتي الذاتية جاهزة'],[1,'خطاب التقديم جاهز'],[3,'قدّمت بالفعل على وظائف']],activity:[[1,'جمعت معلومات أنشطتي'],[3,'أرسلت التقرير بالفعل']],support:[[0,'تحققت من القرار'],[1,'جمعت معلومات الحضور والغياب'],[3,'أرسلت الطلب']],fk:[[1,'جمعت المستندات'],[3,'تواصلت مع Försäkringskassan']],other:[]},
+so:{legend:'Maxaad hore u qabatay? (ikhtiyaari)',job:[[0,'CV-gaygu waa diyaar'],[1,'Warqadda codsigaygu waa diyaar'],[3,'Shaqooyin ayaan hore u codsaday']],activity:[[1,'Waxaan ururiyey xogta hawlahayga'],[3,'Warbixinta waan diray']],support:[[0,'Go’aankayga waan hubiyey'],[1,'Waxaan ururiyey xogta imaanshaha'],[3,'Codsiga waan diray']],fk:[[1,'Dukumentiyada waan ururiyey'],[3,'Waxaan la xiriiray Försäkringskassan']],other:[]},
+tr:{legend:'Şimdiye kadar neleri tamamladınız? (isteğe bağlı)',job:[[0,'CV’im hazır'],[1,'Ön yazım hazır'],[3,'Daha önce iş başvurusu yaptım']],activity:[[1,'Faaliyet bilgilerimi topladım'],[3,'Raporu zaten gönderdim']],support:[[0,'Kararımı kontrol ettim'],[1,'Katılım bilgilerini topladım'],[3,'Başvuruyu gönderdim']],fk:[[1,'Belgeleri topladım'],[3,'Försäkringskassan ile iletişime geçtim']],other:[]}
+};
+function renderReadiness(){const cfg=readinessChoices[language.value]||readinessChoices.sv;readinessLegend.textContent=cfg.legend;readiness.replaceChildren(readinessLegend);(cfg[wType.value]||[]).forEach(([index,label])=>{const row=el('label',readiness);row.style.cssText='display:flex;gap:9px;align-items:center;margin:8px 0';const input=el('input',row);input.type='checkbox';input.dataset.skipIndex=String(index);el('span',row,label)})}
+
 const dateISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function renderWizard(){
  const t=pw();wh.textContent=t.heading;wi.textContent=t.intro;
@@ -140,12 +152,12 @@ function renderWizard(){
  wGoalLabel.firstChild?.nodeType===3?wGoalLabel.firstChild.textContent=t.goal:wGoalLabel.insertBefore(document.createTextNode(t.goal+' '),wGoal);
  wTitleLabel.firstChild?.nodeType===3?wTitleLabel.firstChild.textContent=t.title:wTitleLabel.insertBefore(document.createTextNode(t.title+' '),wTitle);
  wDateLabel.firstChild?.nodeType===3?wDateLabel.firstChild.textContent=t.start:wDateLabel.insertBefore(document.createTextNode(t.start+' '),wDate);
- const selected=wType.value;wType.replaceChildren();t.types.forEach(([value,label])=>{const option=el('option',wType,label);option.value=value});if(t.types.some(x=>x[0]===selected))wType.value=selected;
+ const selected=wType.value;wType.replaceChildren();t.types.forEach(([value,label])=>{const option=el('option',wType,label);option.value=value});if(t.types.some(x=>x[0]===selected))wType.value=selected;renderReadiness();
  wSubmit.textContent=t.create;wStatus.textContent=t.login;
  if(!wDate.value)wDate.value=dateISO(new Date());
  if(!wTitle.value)wTitle.value=t.types.find(x=>x[0]===wType.value)?.[1]||t.types[0][1];
 }
-wType.onchange=()=>{wTitle.value=pw().types.find(x=>x[0]===wType.value)?.[1]||''};
+wType.onchange=()=>{wTitle.value=pw().types.find(x=>x[0]===wType.value)?.[1]||'';renderReadiness()};
 const taskTemplates={
 job:['Kontrollera och uppdatera ditt CV.','Skriv eller uppdatera ett personligt brev.','Välj ut relevanta arbetsgivare och lediga tjänster.','Skicka ansökningar som passar din erfarenhet och planering.','Kontakta minst en arbetsgivare och följ upp tidigare ansökningar.','Gå igenom jobbsökningen och planera nästa vecka.'],
 activity:['Logga in på Arbetsförmedlingen och kontrollera vad som ska rapporteras.','Samla uppgifter om jobb du sökt och andra aktiviteter under perioden.','Kontrollera att datum och uppgifter stämmer med din egen dokumentation.','Skicka aktivitetsrapporten via Arbetsförmedlingens e-tjänst inom den aktuella rapporteringsperioden.','Spara en kopia eller bekräftelse och kontrollera att rapporten registrerats.'],
@@ -162,10 +174,10 @@ tr:{job:['CV’nizi kontrol edin ve güncelleyin.','Ön yazınızı hazırlayın
 };
 wf.onsubmit=e=>{
  e.preventDefault();
- const kind=wType.value,lang=language.value,template=(lang==='sv'?taskTemplates:(taskTemplatesByLang[lang]||taskTemplatesByLang.en))[kind]||taskTemplates.other;
+ const kind=wType.value,lang=language.value,allTasks=(lang==='sv'?taskTemplates:(taskTemplatesByLang[lang]||taskTemplatesByLang.en))[kind]||taskTemplates.other,skipped=new Set([...readiness.querySelectorAll('input:checked')].map(x=>Number(x.dataset.skipIndex))),selectedTasks=allTasks.map((task,index)=>({task,index})).filter(x=>!skipped.has(x.index)),template=selectedTasks.map(x=>x.task);
  const start=new Date(wDate.value+'T12:00:00');if(Number.isNaN(start.getTime()))return;
  const offsets=kind==='activity'?[0,1,2,3,4]:kind==='support'?[0,1,2,3,5,7]:[0,2,4,7,10,14];
- const deadlines=template.map((_,i)=>{const d=new Date(start);d.setDate(d.getDate()+(offsets[i]??offsets[offsets.length-1]+(i-offsets.length+1)*3));return dateISO(d)});
+ const deadlines=selectedTasks.map(({index})=>{const d=new Date(start);d.setDate(d.getDate()+(offsets[index]??offsets[offsets.length-1]+(index-offsets.length+1)*3));return dateISO(d)});
  const title=wTitle.value.trim()||pw().types.find(x=>x[0]===kind)?.[1]||pw().heading;
  const goal=wGoal.value.trim()||title;
  const draft={title,content:{goal,steps:template,deadlines,completedSteps:[],followup:''}};
