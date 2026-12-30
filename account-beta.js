@@ -135,6 +135,17 @@ for(const control of [wType,wGoal,wTitle,wDate])control.style.cssText='display:b
 const wSubmit=el('button',wf);wSubmit.type='submit';const wStatus=el('p',wizard);wStatus.setAttribute('role','status');
 const readiness=el('fieldset',wf);readiness.style.cssText='border:1px solid #c5d2c8;border-radius:10px;padding:12px;margin:8px 0 16px;max-width:560px';
 const readinessLegend=el('legend',readiness);
+const supportLabel=el('label',wf);const supportCaption=el('span',supportLabel);const supportLevel=el('select',supportLabel);supportLevel.style.cssText='display:block;width:100%;max-width:560px;margin:7px 0 14px;padding:10px;font:inherit';
+const supportWords={
+sv:{label:'Hur mycket vägledning vill du ha?',options:[['check','Kort checklista'],['steps','Steg för steg'],['extra','Extra tydliga instruktioner']],notes:{check:'Kort checklista vald. Fokusera på huvudmomenten och bocka av dem efter hand.',steps:'Steg-för-steg vald. Följ uppgifterna i ordning och ta en i taget.',extra:'Extra stöd valt. Läs varje uppgift i lugn och ro. Skriv ner frågor du vill ta upp med personal på servicekontoret eller ansvarig myndighet.'}},
+en:{label:'How much guidance would you like?',options:[['check','Short checklist'],['steps','Step by step'],['extra','Extra clear instructions']],notes:{check:'Short checklist selected. Focus on the main tasks and tick them off as you go.',steps:'Step-by-step selected. Follow the tasks in order, one at a time.',extra:'Extra support selected. Read each task carefully. Write down questions to discuss with service-centre staff or the relevant authority.'}},
+fa:{label:'چه میزان راهنمایی می‌خواهید؟',options:[['check','فهرست کوتاه'],['steps','مرحله به مرحله'],['extra','دستورالعمل‌های بسیار روشن']],notes:{check:'فهرست کوتاه انتخاب شد. روی کارهای اصلی تمرکز کنید و آن‌ها را علامت بزنید.',steps:'راهنمای مرحله‌ای انتخاب شد. کارها را به ترتیب و یکی‌یکی انجام دهید.',extra:'راهنمایی بیشتر انتخاب شد. هر کار را با آرامش بخوانید و پرسش‌هایتان را برای گفت‌وگو با کارکنان مرکز خدمات یا اداره مربوط یادداشت کنید.'}},
+ar:{label:'ما مقدار الإرشاد الذي تريده؟',options:[['check','قائمة مختصرة'],['steps','خطوة بخطوة'],['extra','تعليمات واضحة ومفصلة']],notes:{check:'تم اختيار القائمة المختصرة. ركّز على المهام الرئيسية وحدد ما أنجزته.',steps:'تم اختيار الإرشاد خطوة بخطوة. اتبع المهام بالترتيب ومهمة واحدة في كل مرة.',extra:'تم اختيار دعم إضافي. اقرأ كل مهمة بهدوء واكتب أسئلتك لمناقشتها مع موظفي مركز الخدمة أو الجهة المعنية.'}},
+so:{label:'Caawimaad intee le’eg ayaad rabtaa?',options:[['check','Liis kooban'],['steps','Tallaabo tallaabo'],['extra','Tilmaamo aad u cad']],notes:{check:'Liis kooban ayaa la doortay. Diiradda saar hawlaha waaweyn oo calaamadee markaad dhammayso.',steps:'Tallaabo tallaabo ayaa la doortay. Hawlaha u raac sida ay u kala horreeyaan, mid mid.',extra:'Caawimaad dheeraad ah ayaa la doortay. Hawl kasta si deggan u akhri. Qor su’aalaha aad kala hadli karto shaqaalaha xarunta adeegga ama hay’adda ku shaqada leh.'}},
+tr:{label:'Ne kadar rehberlik istersiniz?',options:[['check','Kısa kontrol listesi'],['steps','Adım adım'],['extra','Çok açık ve ayrıntılı talimatlar']],notes:{check:'Kısa kontrol listesi seçildi. Ana görevlere odaklanın ve tamamladıklarınızı işaretleyin.',steps:'Adım adım rehberlik seçildi. Görevleri sırayla ve teker teker izleyin.',extra:'Ek destek seçildi. Her görevi sakin şekilde okuyun. Hizmet merkezi personeliyle veya ilgili kurumla görüşmek istediğiniz soruları not edin.'}}
+};
+function renderSupportLevel(){const cfg=supportWords[language.value]||supportWords.sv;supportCaption.textContent=cfg.label;const old=supportLevel.value;supportLevel.replaceChildren();cfg.options.forEach(([value,label])=>{const option=el('option',supportLevel,label);option.value=value});supportLevel.value=cfg.options.some(x=>x[0]===old)?old:'steps'}
+
 const readinessChoices={
 sv:{legend:'Vad har du redan gjort? (valfritt)',job:[[0,'Mitt CV är klart'],[1,'Mitt personliga brev är klart'],[3,'Jag har redan sökt jobb']],activity:[[1,'Jag har samlat mina aktiviteter'],[3,'Jag har redan skickat rapporten']],support:[[0,'Jag har kontrollerat mitt beslut'],[1,'Jag har samlat närvaro/frånvaro'],[3,'Jag har redan skickat ansökan']],fk:[[1,'Jag har samlat dokumenten'],[3,'Jag har redan kontaktat Försäkringskassan']],other:[]},
 en:{legend:'What have you already done? (optional)',job:[[0,'My CV is ready'],[1,'My cover letter is ready'],[3,'I have already applied for jobs']],activity:[[1,'I have collected my activity details'],[3,'I have already submitted the report']],support:[[0,'I have checked my decision'],[1,'I have collected attendance information'],[3,'I have submitted the application']],fk:[[1,'I have gathered the documents'],[3,'I have contacted Försäkringskassan']],other:[]},
@@ -153,7 +164,7 @@ function renderWizard(){
  wTitleLabel.firstChild?.nodeType===3?wTitleLabel.firstChild.textContent=t.title:wTitleLabel.insertBefore(document.createTextNode(t.title+' '),wTitle);
  wDateLabel.firstChild?.nodeType===3?wDateLabel.firstChild.textContent=t.start:wDateLabel.insertBefore(document.createTextNode(t.start+' '),wDate);
  const selected=wType.value;wType.replaceChildren();t.types.forEach(([value,label])=>{const option=el('option',wType,label);option.value=value});if(t.types.some(x=>x[0]===selected))wType.value=selected;renderReadiness();
- wSubmit.textContent=t.create;wStatus.textContent=t.login;
+ wSubmit.textContent=t.create;wStatus.textContent=t.login;renderSupportLevel();
  if(!wDate.value)wDate.value=dateISO(new Date());
  if(!wTitle.value)wTitle.value=t.types.find(x=>x[0]===wType.value)?.[1]||t.types[0][1];
 }
@@ -179,8 +190,9 @@ wf.onsubmit=e=>{
  const offsets=kind==='activity'?[0,1,2,3,4]:kind==='support'?[0,1,2,3,5,7]:[0,2,4,7,10,14];
  const deadlines=selectedTasks.map(({index})=>{const d=new Date(start);d.setDate(d.getDate()+(offsets[index]??offsets[offsets.length-1]+(index-offsets.length+1)*3));return dateISO(d)});
  const title=wTitle.value.trim()||pw().types.find(x=>x[0]===kind)?.[1]||pw().heading;
+ const guidance=(supportWords[lang]||supportWords.sv).notes[supportLevel.value]||'';
  const goal=wGoal.value.trim()||title;
- const draft={title,content:{goal,steps:template,deadlines,completedSteps:[],followup:''}};
+ const draft={title,content:{goal,steps:template,deadlines,completedSteps:[],followup:guidance,supportLevel:supportLevel.value}};
  customBox.replaceChildren();customBox.hidden=false;
  const explain=el('p',customBox);explain.textContent=lang==='sv'?'Granska uppgifterna och ändra datumen så att de passar din situation. Datumen är förslag, inte myndigheternas tidsfrister.':'Review the tasks and adjust dates to fit your situation. Dates are suggestions, not official deadlines.';
  planEditor(customBox,draft,user?.id);
