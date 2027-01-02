@@ -124,6 +124,14 @@ ar:{heading:'أنشئ خطة عمل شخصية',intro:'أجب عن بضعة أس
 so:{heading:'Samee qorshe hawleed kuu gaar ah',intro:'Ka jawaab dhowr su’aalood si aad u hesho qorshe leh hawlo iyo taariikho la soo jeediyey. Wax walba waad beddeli kartaa ka hor kaydinta.',type:'Maxaad u baahan tahay caawimaad?',goal:'Maxaad rabtaa inaad gaarto?',title:'Magaca qorshaha',start:'Goorma ayaad rabtaa inaad bilowdo?',create:'Samee qorshahayga',login:'Hadda samee qorshaha; gal marka aad rabto inaad akoonka ku kaydiso.',types:[['job','Shaqo raadis'],['activity','Warbixinta hawlaha'],['support','Codso taageerada hawsha'],['fk','La xiriir ama ka codso Försäkringskassan'],['other','Yool kale']]},
 tr:{heading:'Kişisel eylem planı oluştur',intro:'Önerilen görevler ve tarihler içeren pratik bir plan için birkaç soruyu yanıtlayın. Kaydetmeden önce her şeyi değiştirebilirsiniz.',type:'Hangi konuda yardıma ihtiyacınız var?',goal:'Ne başarmak istiyorsunuz?',title:'Planın adı',start:'Ne zaman başlamak istiyorsunuz?',create:'Planımı oluştur',login:'Planı şimdi oluşturabilir, hesabınıza kaydetmek istediğinizde giriş yapabilirsiniz.',types:[['job','İş arama'],['activity','Faaliyet raporu'],['support','Faaliyet desteğine başvuru'],['fk','Försäkringskassan ile iletişim veya başvuru'],['other','Başka bir hedef']]}
 };
+const reviewNotes={
+sv:'Granska uppgifterna och ändra datumen så att de passar din situation. Datumen är förslag, inte myndigheternas tidsfrister.',
+en:'Review the tasks and adjust the dates to fit your situation. Dates are suggestions, not official deadlines.',
+fa:'وظایف را بررسی کنید و تاریخ‌ها را متناسب با شرایط خود تغییر دهید. این تاریخ‌ها پیشنهادی هستند و مهلت‌های رسمی ادارات نیستند.',
+ar:'راجع المهام وعدّل التواريخ لتناسب ظروفك. هذه التواريخ مقترحة وليست مواعيد نهائية رسمية للجهات الحكومية.',
+so:'Dib u eeg hawlaha oo beddel taariikhaha si ay ugu habboonaadaan xaaladdaada. Taariikhahani waa talooyin, mana aha waqtiyada kama dambaysta ah ee hay’adaha.',
+tr:'Görevleri gözden geçirin ve tarihleri durumunuza göre değiştirin. Bu tarihler öneridir, resmî kurumların son başvuru tarihleri değildir.'
+};
 const pw=()=>wizardWords[language.value]||wizardWords.sv;
 const wizard=el('section',intro);wizard.style.cssText='border:1px solid #829f8c;border-radius:14px;padding:16px;margin:18px 0';
 const wh=el('h3',wizard),wi=el('p',wizard),wf=el('form',wizard);
@@ -194,7 +202,7 @@ wf.onsubmit=e=>{
  const goal=wGoal.value.trim()||title;
  const draft={title,content:{goal,steps:template,deadlines,completedSteps:[],followup:guidance,supportLevel:supportLevel.value}};
  customBox.replaceChildren();customBox.hidden=false;
- const explain=el('p',customBox);explain.textContent=lang==='sv'?'Granska uppgifterna och ändra datumen så att de passar din situation. Datumen är förslag, inte myndigheternas tidsfrister.':'Review the tasks and adjust dates to fit your situation. Dates are suggestions, not official deadlines.';
+ const explain=el('p',customBox);explain.textContent=reviewNotes[lang]||reviewNotes.sv;
  planEditor(customBox,draft,user?.id);
  customBox.scrollIntoView({behavior:'smooth',block:'start'});
 };
